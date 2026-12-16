@@ -16,3 +16,6 @@
 .metrics-caption{font-size:12px;color:#9eafba;padding:16px 24px 0}.metrics-caption+.metrics-row{padding-top:10px}
 
 @media(max-width:600px){.scene-beliefs svg text{font-size:36px}.scene-beliefs .scene-note{font-size:12px;line-height:1.7}.scene-beliefs .scene-svg{max-height:370px}.scene-matrix{overflow-x:auto;overscroll-behavior-x:contain}.scene-matrix .scene-svg{min-width:640px;max-width:none}.scene-matrix:before{content:"左右滑动查看完整表格";display:block;font-size:12px;color:#9eafba;margin:8px 0}.scene-matrix .scene-note{min-width:590px}}
+
+.principle-columns > *, .principle-columns .rule-list > * {min-width:0;overflow-wrap:anywhere}
+.principle-columns .rule-formula {max-width:100%;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
