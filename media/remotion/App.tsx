@@ -4,9 +4,11 @@ import {Player,type PlayerRef} from '@remotion/player';
 import {SmokeComposition} from './SmokeComposition';
 import {runSmokeBfs,type SmokeInput} from './smoke';
 import './style.css';
+import {BfsPair} from '../../src/components/BfsPair';
 
 function App(){
  const [input,setInput]=useState<SmokeInput>({origin:0,goal:24,walls:[7,12,17]});
+ const [base,freeze]=useState(input);
  const [mode,setMode]=useState<'origin'|'goal'|'wall'>('wall');
  const [at,setAt]=useState(0);
  const [playing,setPlaying]=useState(false);
@@ -27,6 +29,8 @@ function App(){
    <div className="toolbar"><button data-testid="play-pause" onClick={()=>playing?player.current?.pause():player.current?.play()}>{playing?'暂停':'播放'}</button><button data-testid="previous" onClick={()=>{player.current?.pause();player.current?.seekTo(Math.max(0,at-1));}}>后退一帧</button><button data-testid="next" onClick={()=>{player.current?.pause();player.current?.seekTo(Math.min(duration-1,at+1));}}>前进一帧</button><button data-testid="restart" onClick={()=>{player.current?.pause();player.current?.seekTo(0);}}>回到开头</button><output data-testid="frame">{at}</output></div>
    <label className="timeline">跳转帧 <input data-testid="seek" aria-label="跳转帧" type="range" min="0" max={duration-1} value={at} onChange={e=>{player.current?.pause();player.current?.seekTo(Number(e.target.value));}}/></label>
   </article></section>
+ <h2>双图逐帧核对</h2>
+  <BfsPair base={base} edit={input} frame={at} seek={k=>{player.current?.pause();player.current?.seekTo(k)}} freeze={()=>{player.current?.pause();freeze(input)}}/>
  </main>;
 }
 createRoot(document.getElementById('root')!).render(<App/>);

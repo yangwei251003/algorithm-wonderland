@@ -1,12 +1,12 @@
 import React, {useMemo} from 'react';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
-import {runSmokeBfs, type SmokeInput} from './smoke';
+import {frameEvent,runSmokeBfs, type SmokeInput} from './smoke';
 
 export function SmokeComposition(props: SmokeInput) {
   const trace = useMemo(() => runSmokeBfs(props), [props.origin, props.goal, props.walls]);
   const frame = useCurrentFrame();
   const {durationInFrames} = useVideoConfig();
-  const event = trace.events[Math.min(trace.events.length - 1, Math.floor(frame / durationInFrames * trace.events.length))];
+  const event = frameEvent(trace.events,frame,durationInFrames);
   return <AbsoluteFill style={{backgroundColor:'#0c1722',color:'#eef7fa',fontFamily:'Microsoft YaHei, sans-serif',padding:48,boxSizing:'border-box'}}>
     <div style={{fontSize:18,color:'#8aa9bd',letterSpacing:3}}>REMOTION · 环境可用性探针</div>
     <div style={{fontSize:38,fontWeight:700,marginTop:14}}>真实计算，随参数重新生成</div>

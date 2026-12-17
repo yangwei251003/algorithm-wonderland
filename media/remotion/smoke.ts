@@ -1,3 +1,6 @@
+export function frameEvent(events:SmokeEvent[],frame:number,duration:number){
+  return events[Math.min(events.length-1,Math.floor(frame/duration*events.length))]
+}
 // Technical capability probe only. Formal lessons use the shared project trace.
 export type SmokeInput = {origin: number; goal: number; walls: number[]};
 export type SmokeEvent = {index: number; current: number; reached: number[]; queue: number[]; distances: number[]; path: number[]; message: string};
